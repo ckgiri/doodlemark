@@ -1,4 +1,4 @@
-# doodlemark
+# doodlemark: hand-drawn underlines, circles and arrows for web pages
 
 Draws circles, underlines, arrows and short notes on any element of a web page, as if with a pen.
 
