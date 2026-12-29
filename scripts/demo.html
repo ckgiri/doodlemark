@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doodlemark: hand-drawn circles, underlines, arrows and notes for web pages</title>
+    <meta
+      name="description"
+      content="Draw circles, underlines, highlights, arrows and short notes on any element of a web page, as if with a pen. Free, small and open source."
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: light-dark(#fffdf8, #17171a);
+        --text: light-dark(#26231f, #ece9e3);
+        --soft: light-dark(#6b655c, #a8a39a);
+        --line: light-dark(#e2dccf, #37363a);
+        --card: light-dark(#ffffff, #202024);
+        --blue: light-dark(#2563c9, #7fb0ff);
+        --green: light-dark(#1f8048, #6fd197);
+        --red: light-dark(#d43a3a, #ff8080);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 56px 24px 80px;
+        max-width: 860px;
+        background: var(--page);
+        color: var(--text);
+        font:
+          17px/1.65 system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0 0 20px;
+        font-size: clamp(32px, 6vw, 50px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin: 88px 0 20px;
+        font-size: 25px;
+      }
+      p {
+        margin: 0 0 18px;
+        max-width: 640px;
+      }
+      a {
+        color: var(--blue);
+      }
+      pre {
+        margin: 28px 0 0;
+        padding: 16px 18px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      button,
+      .button {
+        padding: 10px 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+      }
+      .main {
+        border-color: transparent;
+        background: light-dark(#26231f, #ece9e3);
+        color: light-dark(#ffffff, #17171a);
+      }
+      .start {
+        padding: 34px 0 60px;
+      }
+      .kinds {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 34px 20px;
+        margin-top: 34px;
+        text-align: center;
+        font-size: 19px;
+      }
+      .steps {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 60px;
+        padding: 40px 0 20px;
+      }
+      .steps div {
+        flex: 0 1 170px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        text-align: center;
+      }
+      .steps div:nth-child(2) {
+        margin-top: 60px;
+      }
+      @media (max-width: 600px) {
+        .steps {
+          flex-direction: column;
+          align-items: center;
+        }
+        .steps div:nth-child(2) {
+          margin-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Point at things on your page, <span id="pen">as if with a pen</span></h1>
+      <p>
+        <b>doodlemark</b> draws circles, underlines, arrows and short notes on any element.
+        <span id="small">It has no dependencies</span>, and it does not move the rest of the page.
+      </p>
+      <div class="start"><button class="main" id="again">Draw again</button></div>
+
+      <h2>Seven marks</h2>
+      <div class="kinds" id="kinds">
+        <div><span data-doodle="underline">underline</span></div>
+        <div><span data-doodle="circle">circle</span></div>
+        <div><span data-doodle="box">box</span></div>
+        <div><span data-doodle="highlight" data-doodle-color="#ffe45c">highlight</span></div>
+        <div><span data-doodle="strike">strike</span></div>
+        <div><span data-doodle="cross">cross</span></div>
+        <div><span data-doodle="brackets">brackets</span></div>
+      </div>
+      <pre><code>&lt;span data-doodle="circle"&gt;circle&lt;/span&gt;</code></pre>
+
+      <h2>Arrows between elements</h2>
+      <div class="steps">
+        <div id="write">Write</div>
+        <div id="check">Check</div>
+        <div id="send">Send</div>
+      </div>
+      <pre><code>arrow(write, check);
+arrow(check, send);</code></pre>
+
+      <h2>Text on more than one line</h2>
+      <p>
+        A mark follows the lines of the text.
+        <span id="lines"
+          >This sentence is long enough to need two lines on most screens, so each line gets its own stroke of the
+          pen</span
+        >. Change the size of the window, and the strokes move with the words.
+      </p>
+      <pre><code>mark(sentence, 'highlight');</code></pre>
+
+      <h2>Install</h2>
+      <pre><code>npm install doodlemark</code></pre>
+      <p style="margin-top: 28px">
+        <a href="https://github.com/ckgiri/doodlemark" id="code">Code and guide on GitHub</a>
+      </p>
+    </main>
+    <script type="module">
+      import { arrow, mark, markAll, note, showInOrder } from './index.js';
+
+      const find = (id) => document.getElementById(id);
+      const manual = { start: 'manual' };
+      const first = [
+        mark(find('pen'), 'underline', { ...manual, color: 'var(--red)', width: 4, duration: 600, seed: 4 }),
+        mark(find('small'), 'highlight', { ...manual, duration: 600, seed: 2 }),
+        note(find('again'), 'Click to see it again', { ...manual, color: 'var(--blue)', seed: 9 }),
+      ];
+      showInOrder(first);
+      find('again').addEventListener('click', () => {
+        for (const one of first) one.hide();
+        showInOrder(first);
+      });
+
+      markAll(find('kinds'), { color: 'var(--red)' });
+      arrow(find('write'), find('check'), { color: 'var(--green)', seed: 3 });
+      arrow(find('check'), find('send'), { color: 'var(--green)', delay: 800, seed: 6 });
+      mark(find('lines'), 'highlight', { duration: 1400 });
+      mark(find('code'), 'underline', { color: 'var(--red)' });
+    </script>
+  </body>
+</html>
